@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梅神教官方網站 | 梅神庇佑・眾生歡喜</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --plum-dark: #5e112d;
+            --plum-main: #9b1d4a;
+            --plum-bright: #d83b72;
+            --sakura-pink: #ff8fb1;
+            --sakura-light: #ffeef4;
+            --sakura-bg: #fff7fa;
+            --gold-main: #d49b27;
+            --gold-bright: #ffd166;
+            --text-dark: #2c1620;
+            --text-muted: #6e4756;
+            --card-bg: rgba(255, 255, 255, 0.92);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--sakura-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        /* 飄落花瓣畫布 */
+        #petal-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* 導覽列 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(94, 17, 45, 0.92);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0.8rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(94, 17, 45, 0.25);
+            border-bottom: 2px solid var(--gold-main);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .plum-icon {
+            width: 32px;
+            height: 32px;
+            fill: var(--sakura-pink);
+            filter: drop-shadow(0 0 5px rgba(255, 209, 102, 0.8));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffeef4;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-bright);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero 主視覺區塊 */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            padding: 120px 5% 80px;
+            background: radial-gradient(circle at 30% 30%, #ffdfe9 0%, #f8bbd0 35%, #b53363 85%, #5e112d 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            border-bottom: 6px solid var(--gold-main);
+        }
+
+        /* 神聖光環背景裝飾 */
+        .divine-halo {
+            position: absolute;
+            width: 650px;
+            height: 650px;
+            border-radius: 50%;
+            border: 3px dashed rgba(255, 209, 102, 0.5);
+            box-shadow: 0 0 80px rgba(255, 255, 255, 0.6), inset 0 0 60px rgba(255, 209, 102, 0.4);
+            animation: spinSlow 45s linear infinite;
+            pointer-events: none;
+        }
+
+        .divine-halo::before {
+            content: '';
+            position: absolute;
+            inset: 25px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold-main), #b37a12);
+            color: #fff;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--gold-bright);
+        }
+
+        .hero-title {
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 4px 0 var(--plum-dark), 0 8px 25px rgba(94, 17, 45, 0.7);
+            letter-spacing: 8px;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero-motto {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 900;
+            color: var(--plum-dark);
+            background: rgba(255, 255, 255, 0.88);
+            padding: 12px 30px;
+            border-radius: 16px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 25px rgba(94, 17, 45, 0.25);
+            border: 2px solid var(--gold-main);
+        }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            color: #fff;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+            margin-bottom: 2.2rem;
+            font-weight: 500;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff4d88, var(--plum-main));
+            color: #fff;
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.15rem;
+            letter-spacing: 1px;
+            border: 2px solid var(--gold-bright);
+            box-shadow: 0 8px 20px rgba(94, 17, 45, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 28px rgba(94, 17, 45, 0.55);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--plum-dark);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 2px solid var(--plum-main);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* 通用區塊排版 */
+        section {
+            padding: 80px 5%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            color: var(--plum-dark);
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--sakura-pink), var(--plum-main), var(--gold-main));
+            border-radius: 2px;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-top: 12px;
+        }
+
+        /* 教義與願景卡片 */
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .vision-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px 24px;
+            text-align: center;
+            border: 2px solid #f7c6d7;
+            box-shadow: 0 10px 25px rgba(155, 29, 74, 0.08);
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vision-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--plum-bright);
+        }
+
+        .vision-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #ffe3ec, #ffc2d6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            font-size: 2rem;
+            border: 2px solid var(--sakura-pink);
+        }
+
+        .vision-card h3 {
+            color: var(--plum-dark);
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+        }
+
+        .vision-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* 壯大計畫 5 階段時間軸 */
+        .roadmap-wrapper {
+            background: linear-gradient(180deg, #fff0f5 0%, #ffe4ed 100%);
+            border-radius: 30px;
+            padding: 60px 4%;
+            border: 2px solid #f4b8cd;
+            box-shadow: 0 15px 35px rgba(155, 29, 74, 0.1);
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            gap: 18px;
+        }
+
+        .phase-card {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .phase-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .phase-header {
+            padding: 18px 14px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .phase-1 .phase-header { background: linear-gradient(135deg, #c2185b, #880e4f); }
+        .phase-2 .phase-header { background: linear-gradient(135deg, #ef6c00, #bf360c); }
+        .phase-3 .phase-header { background: linear-gradient(135deg, #43a047, #1b5e20); }
+        .phase-4 .phase-header { background: linear-gradient(135deg, #1e88e5, #0d47a1); }
+        .phase-5 .phase-header { background: linear-gradient(135deg, #8e24aa, #4a148c); }
+
+        .phase-tag {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .phase-title {
+            font-size: 1.25rem;
+            font-weight: 900;
+            margin: 4px 0;
+        }
+
+        .phase-time {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.22);
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .phase-body {
+            padding: 18px 16px;
+            flex-grow: 1;
+        }
+
+        .phase-list {
+            list-style: none;
+        }
+
+        .phase-list li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 10px;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+        }
+
+        .phase-list li::before {
+            content: '✿';
+            position: absolute;
+            left: 0;
+            color: var(--plum-bright);
+            font-weight: bold;
+        }
+
+        .phase-slogan {
+            margin: 0 14px 16px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 900;
+            font-size: 0.9rem;
+            color: #fff;
+        }
+
+        .phase-1 .phase-slogan { background: #ad1457; }
+        .phase-2 .phase-slogan { background: #d84315; }
+        .phase-3 .phase-slogan { background: #2e7d32; }
+        .phase-4 .phase-slogan { background: #1565c0; }
+        .phase-5 .phase-slogan { background: #6a1b9a; }
+
+        /* 組織架構圖 & 發展目標雙欄區 */
+        .org-growth-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 900px) {
+            .org-growth-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel-box {
+            background: #fff;
+            border-radius: 24px;
+            padding: 32px;
+            border: 2px solid #f7c6d7;
+            box-shadow: 0 10px 25px rgba(155, 29, 74, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .panel-title {
+            text-align: center;
+            font-size: 1.6rem;
+            color: var(--plum-dark);
+            margin-bottom: 24px;
+            font-weight: 900;
+        }
+
+        /* 組織樹狀圖設計 */
+        .org-tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .org-node {
+            background: linear-gradient(135deg, #fff5f8, #ffe3ec);
+            border: 2px solid var(--plum-bright);
+            border-radius: 14px;
+            padding: 12px 24px;
+            text-align: center;
+            width: 85%;
+            max-width: 340px;
+            box-shadow: 0 4px 12px rgba(216, 59, 114, 0.12);
+            position: relative;
+        }
+
+        .org-node.supreme {
+            background: linear-gradient(135deg, #fff8e1, #ffecb3);
+            border-color: var(--gold-main);
+        }
+
+        .org-node h4 {
+            font-size: 1.15rem;
+            color: var(--plum-dark);
+            font-weight: 900;
+        }
+
+        .org-node p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .org-arrow {
+            color: var(--plum-main);
+            font-size: 1.2rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .org-triad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
+        }
+
+        .org-triad .org-node {
+            width: 100%;
+            padding: 12px 8px;
+        }
+
+        .org-triad h4 {
+            font-size: 1rem;
+        }
+
+        .org-node.believers {
+            width: 100%;
+            max-width: 100%;
+            background: linear-gradient(135deg, var(--plum-main), var(--plum-dark));
+            border-color: var(--gold-bright);
+        }
+
+        .org-node.believers h4 {
+            color: #fff;
+        }
+
+        .org-node.believers p {
+            color: #ffd6e5;
+        }
+
+        /* 成員規模階梯圖 */
+        .growth-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 280px;
+            padding: 20px 10px 0;
+            border-bottom: 3px solid var(--plum-main);
+            gap: 12px;
+        }
+
+        .bar-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            justify-content: flex-end;
+        }
+
+        .bar-num {
+            font-weight: 900;
+            color: var(--plum-dark);
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        .bar-col:last-child .bar-num {
+            color: #b37a12;
+            font-size: 1.2rem;
+        }
+
+        .bar-fill {
+            width: 100%;
+            max-width: 65px;
+            border-radius: 12px 12px 0 0;
+            background: linear-gradient(180deg, #ff75a0, #9b1d4a);
+            transition: height 1s ease;
+            box-shadow: 0 -4px 12px rgba(155, 29, 74, 0.2);
+            position: relative;
+        }
+
+        .bar-col:last-child .bar-fill {
+            background: linear-gradient(180deg, #ffd166, #d49b27);
+            box-shadow: 0 0 20px rgba(212, 155, 39, 0.5);
+        }
+
+        .bar-label {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        /* 互動區：今日梅神靈籤 & 早晚安問候圖產生器 */
+        .interactive-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        @media (max-width: 900px) {
+            .interactive-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .fortune-box {
+            text-align: center;
+            background: linear-gradient(135deg, #fff, #fff0f5);
+        }
+
+        .fortune-result {
+            min-height: 170px;
+            background: #fff;
+            border: 2px dashed var(--gold-main);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .fortune-rank {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--plum-main);
+            margin-bottom: 8px;
+        }
+
+        .fortune-text {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* 問候圖 Canvas 預覽 */
+        .greeting-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .greeting-controls input, .greeting-controls select {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1.5px solid #e0a3b8;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        #greetingCanvas {
+            width: 100%;
+            max-width: 360px;
+            height: auto;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            margin: 0 auto 14px;
+            display: block;
+            border: 2px solid var(--gold-main);
+        }
+
+        /* 入教報名表單與信徒證產生器 */
+        .join-section {
+            background: linear-gradient(135deg, #5e112d, #9b1d4a);
+            border-radius: 30px;
+            padding: 60px 5%;
+            color: #fff;
+            box-shadow: 0 20px 45px rgba(94, 17, 45, 0.35);
+            border: 3px solid var(--gold-main);
+        }
+
+        .join-section .section-title {
+            color: #fff;
+        }
+
+        .join-section .section-desc {
+            color: #ffd6e5;
+        }
+
+        .join-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 850px) {
+            .join-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .join-form {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            color: var(--gold-bright);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: none;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        /* 專屬信徒證卡片 */
+        .id-card-preview {
+            background: linear-gradient(135deg, #fff8fb 0%, #ffe0ec 50%, #ffd1e3 100%);
+            color: var(--text-dark);
+            border-radius: 22px;
+            padding: 28px;
+            border: 4px solid var(--gold-main);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .id-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dashed var(--plum-bright);
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+
+        .id-card-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--plum-dark);
+        }
+
+        .id-card-no {
+            background: var(--plum-dark);
+            color: var(--gold-bright);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .id-card-body p {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        .id-card-body span {
+            font-weight: 900;
+            color: var(--plum-main);
+        }
+
+        .id-card-stamp {
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            width: 85px;
+            height: 85px;
+            border: 3px solid rgba(194, 24, 91, 0.65);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: rgba(194, 24, 91, 0.75);
+            font-weight: 900;
+            font-size: 0.85rem;
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+
+        /* 頁尾 */
+        footer {
+            background: #2c0815;
+            color: #e8c5d1;
+            text-align: center;
+            padding: 40px 5%;
+            margin-top: 80px;
+            border-top: 3px solid var(--gold-main);
+        }
+
+        footer p {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .disclaimer {
+            font-size: 0.82rem;
+            color: #a67c8b;
+            margin-top: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="petal-canvas"></canvas>
+
+    <!-- 導覽列 -->
+    <nav>
+        <a href="#" class="nav-brand">
+            <svg class="plum-icon" viewBox="0 0 100 100">
+                <circle cx="50" cy="24" r="18"/>
+                <circle cx="75" cy="42" r="18"/>
+                <circle cx="65" cy="72" r="18"/>
+                <circle cx="35" cy="72" r="18"/>
+                <circle cx="25" cy="42" r="18"/>
+                <circle cx="50" cy="50" r="12" fill="#ffd166"/>
+            </svg>
+            <span>梅神教</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#vision">教義願景</a></li>
+            <li><a href="#roadmap">壯大計畫</a></li>
+            <li><a href="#org">組織架構</a></li>
+            <li><a href="#interactive">神諭互動</a></li>
+            <li><a href="#join">誠摯入教</a></li>
+        </ul>
+    </nav>
+
+    <!-- 主視覺 Hero -->
+    <header class="hero">
+        <div class="divine-halo"></div>
+        <div class="hero-content">
+            <div class="hero-badge">✿ 歡樂社群・遊戲同好・每日祝福 ✿</div>
+            <h1 class="hero-title">梅神教</h1>
+            <div class="hero-motto">梅神庇佑，眾生歡喜；梅神不滅，信仰長存！</div>
+            <p class="hero-sub">一起享受遊戲、分享快樂，打造最有凝聚力的傳奇快樂社群！<br>誠摯邀請您加入，與我們一起走向更輝煌的未來！</p>
+            <div class="hero-btns">
+                <a href="#join" class="btn-primary">🌸 立即申請入教</a>
+                <a href="#interactive" class="btn-secondary">🔮 抽取今日梅神靈籤</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 教義與願景 -->
+    <section id="vision">
+        <div class="section-header">
+            <h2 class="section-title">🌸 梅神教的願景與教義</h2>
+            <p class="section-desc">沒有嚴肅規條，只有滿滿歡笑、歐氣祝福與彼此陪伴</p>
+        </div>
+        <div class="vision-grid">
+            <div class="vision-card">
+                <div class="vision-icon">✨</div>
+                <h3>有特色、有凝聚力</h3>
+                <p>打造專屬梅神教文化與每日問候儀式，讓每一位成員都能感受到滿滿的溫暖與歸屬感。</p>
+            </div>
+            <div class="vision-card">
+                <div class="vision-icon">🎮</div>
+                <h3>享受遊戲、分享快樂</h3>
+                <p>無論是組隊打副本、公會聯誼還是分享日常趣事，有梅神庇佑，天天都是好心情！</p>
+            </div>
+            <div class="vision-card">
+                <div class="vision-icon">🤝</div>
+                <h3>互助交流、共同成長</h3>
+                <p>新手不孤單、老手帶飛飛，透過活動與遊戲連結更多志同道合的好夥伴。</p>
+            </div>
+            <div class="vision-card">
+                <div class="vision-icon">👑</div>
+                <h3>邁向萬人傳奇組織</h3>
+                <p>從 20 位核心信徒起步，逐步擴張至千人、萬人規模，成為人人都認識的傳奇社群！</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 梅神教壯大計畫 -->
+    <section id="roadmap">
+        <div class="roadmap-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">📜 梅神教日漸壯大計畫</h2>
+                <p class="section-desc">五大階段穩健推進，見證梅神教的壯大與傳承</p>
+            </div>
+            <div class="roadmap-grid">
+                <!-- 第一階段 -->
+                <div class="phase-card phase-1">
+                    <div class="phase-header">
+                        <div class="phase-tag">第一階段</div>
+                        <div class="phase-title">建立品牌</div>
+                        <div class="phase-time">第 1 個月</div>
+                    </div>
+                    <div class="phase-body">
+                        <ul class="phase-list">
+                            <li>設立梅神教名稱與教義</li>
+                            <li>設計專屬教徽、旗幟與代表色</li>
+                            <li>建立教主、長老、祭司等職位</li>
+                            <li>設定信徒稱號及等級</li>
+                            <li>製作早安、晚安每日問候圖</li>
+                            <li>打造專屬傳奇口號</li>
+                        </ul>
+                    </div>
+                    <div class="phase-slogan">打響梅神教名號！</div>
+                </div>
+
+                <!-- 第二階段 -->
+                <div class="phase-card phase-2">
+                    <div class="phase-header">
+                        <div class="phase-tag">第二階段</div>
+                        <div class="phase-title">建立核心信徒</div>
+                        <div class="phase-time">第 2 個月</div>
+                    </div>
+                    <div class="phase-body">
+                        <ul class="phase-list">
+                            <li>招募第一批 10～20 位核心成員</li>
+                            <li>成員邀請 1～2 位好友加入</li>
+                            <li>舉辦新成員專屬歡迎儀式</li>
+                            <li>每週舉辦梅神教歡樂聚會</li>
+                            <li>分享有趣內容並建立幹部制度</li>
+                        </ul>
+                    </div>
+                    <div class="phase-slogan">凝聚信仰力量！</div>
+                </div>
+
+                <!-- 第三階段 -->
+                <div class="phase-card phase-3">
+                    <div class="phase-header">
+                        <div class="phase-tag">第三階段</div>
+                        <div class="phase-title">社群擴張</div>
+                        <div class="phase-time">第 3～4 個月</div>
+                    </div>
+                    <div class="phase-body">
+                        <ul class="phase-list">
+                            <li>成員規模突破 100 人大關</li>
+                            <li>經營 LINE 社群交流區</li>
+                            <li>成立 Facebook 粉絲專頁</li>
+                            <li>邀請遊戲好友共同加入</li>
+                            <li>每日發布宣傳與成員推薦計畫</li>
+                        </ul>
+                    </div>
+                    <div class="phase-slogan">讓梅神教被更多人看見！</div>
+                </div>
+
+                <!-- 第四階段 -->
+                <div class="phase-card phase-4">
+                    <div class="phase-header">
+                        <div class="phase-tag">第四階段</div>
+                        <div class="phase-title">建立文化</div>
+                        <div class="phase-time">第 5～6 個月</div>
+                    </div>
+                    <div class="phase-body">
+                        <ul class="phase-list">
+                            <li>每週固定舉辦梅神祝福日</li>
+                            <li>每月盛大梅神慶典活動</li>
+                            <li>設立信徒貢獻度排行榜</li>
+                            <li>訂定梅神教專屬紀念日</li>
+                            <li>成員生日祝福與遊戲公會聯誼</li>
+                        </ul>
+                    </div>
+                    <div class="phase-slogan">打造獨特的梅神教！</div>
+                </div>
+
+                <!-- 第五階段 -->
+                <div class="phase-card phase-5">
+                    <div class="phase-header">
+                        <div class="phase-tag">第五階段</div>
+                        <div class="phase-title">長期發展</div>
+                        <div class="phase-time">第 7～12 個月</div>
+                    </div>
+                    <div class="phase-body">
+                        <ul class="phase-list">
+                            <li>完善組織與歡樂管理制度</li>
+                            <li>持續舉辦大型跨服/跨群活動</li>
+                            <li>強化社群向心力與凝聚力</li>
+                            <li>發展成為知名歡樂遊戲社群</li>
+                            <li>達成年度 1000 人規模目標</li>
+                        </ul>
+                    </div>
+                    <div class="phase-slogan">邁向萬人傳奇！</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 組織架構與發展目標 -->
+    <section id="org">
+        <div class="section-header">
+            <h2 class="section-title">🏛️ 組織架構與成長藍圖</h2>
+            <p class="section-desc">分工明確、人人有戲份的歡樂神殿體系</p>
+        </div>
+        <div class="org-growth-grid">
+            <!-- 左側：組織架構 -->
+            <div class="panel-box">
+                <h3 class="panel-title">✿ 梅神教組織架構 ✿</h3>
+                <div class="org-tree">
+                    <div class="org-node supreme">
+                        <h4>👑 梅神</h4>
+                        <p>最高精神象徵・賜予全教歐氣與歡喜</p>
+                    </div>
+                    <div class="org-arrow">⬇</div>
+                    <div class="org-node">
+                        <h4>🌸 教主</h4>
+                        <p>統籌與領導・指引歡樂方向</p>
+                    </div>
+                    <div class="org-arrow">⬇</div>
+                    <div class="org-triad">
+                        <div class="org-node">
+                            <h4>📜 大長老</h4>
+                            <p>制度管理</p>
+                        </div>
+                        <div class="org-node">
+                            <h4>🏮 大祭司</h4>
+                            <p>活動規劃</p>
+                        </div>
+                        <div class="org-node">
+                            <h4>📣 宣傳使</h4>
+                            <p>社群推廣</p>
+                        </div>
+                    </div>
+                    <div class="org-arrow">⬇</div>
+                    <div class="org-node believers">
+                        <h4>💖 各級信徒</h4>
+                        <p>自由參與・互助交流・共同成長</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側：成員規模發展目標 -->
+            <div class="panel-box">
+                <h3 class="panel-title">📈 發展目標（成員規模）</h3>
+                <div class="growth-chart">
+                    <div class="bar-col">
+                        <div class="bar-num">20人</div>
+                        <div class="bar-fill" style="height: 22%;"></div>
+                        <div class="bar-label">初期信徒</div>
+                    </div>
+                    <div class="bar-col">
+                        <div class="bar-num">100人</div>
+                        <div class="bar-fill" style="height: 40%;"></div>
+                        <div class="bar-label">社群擴張</div>
+                    </div>
+                    <div class="bar-col">
+                        <div class="bar-num">300人</div>
+                        <div class="bar-fill" style="height: 60%;"></div>
+                        <div class="bar-label">中期發展</div>
+                    </div>
+                    <div class="bar-col">
+                        <div class="bar-num">500人</div>
+                        <div class="bar-fill" style="height: 78%;"></div>
+                        <div class="bar-label">長期發展</div>
+                    </div>
+                    <div class="bar-col">
+                        <div class="bar-num">👑 1000人</div>
+                        <div class="bar-fill" style="height: 98%;"></div>
+                        <div class="bar-label">年度目標</div>
+                    </div>
+                </div>
+                <p style="text-align: center; color: var(--text-muted); margin-top: 20px; font-size: 0.95rem;">
+                    每多一位好友加入，梅神殿的梅花就多綻放一朵！
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 趣味互動區：靈籤 & 問候圖產生器 -->
+    <section id="interactive">
+        <div class="section-header">
+            <h2 class="section-title">🔮 梅神殿趣味互動區</h2>
+            <p class="section-desc">每日一籤測今日手氣，還能一鍵製作專屬長輩/教友問候圖！</p>
+        </div>
+        <div class="interactive-grid">
+            <!-- 梅神靈籤 -->
+            <div class="panel-box fortune-box">
+                <h3 class="panel-title">🎋 今日梅神靈籤</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">誠心默念「梅神庇佑，眾生歡喜」，點擊下方按鈕抽取今日神諭：</p>
+                <div class="fortune-result" id="fortuneResult">
+                    <div class="fortune-rank">🌸 準備求籤 🌸</div>
+                    <div class="fortune-text">點擊按鈕，看看梅神今天為你準備了什麼祝福！</div>
+                </div>
+                <button class="btn-primary" onclick="drawFortune()">✨ 誠心求取梅神靈籤</button>
+            </div>
+
+            <!-- 每日問候圖產生器 -->
+            <div class="panel-box">
+                <h3 class="panel-title">🖼️ 梅神教問候圖產生器</h3>
+                <div class="greeting-controls">
+                    <select id="greetingType" onchange="randomizeGreeting()">
+                        <option value="morning">🌞 早安問候版（10種隨機祝福）</option>
+                        <option value="night">🌙 晚安問候版（10種隨機祝福）</option>
+                        <option value="weekend">🎉 週末狂歡版（10種隨機祝福）</option>
+                    </select>
+                    <input type="text" id="senderName" placeholder="輸入你的信徒稱號（選填，例如：大祭司 小明）" oninput="drawGreetingCard()">
+                </div>
+                <canvas id="greetingCanvas" width="600" height="400"></canvas>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn-primary" style="flex: 1; padding: 12px 16px; font-size: 1rem;" onclick="randomizeGreeting()">🎲 換一句祝福</button>
+                    <button class="btn-secondary" style="flex: 1; padding: 12px 16px; font-size: 1rem;" onclick="downloadGreeting()">⬇️ 下載圖片</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 誠摯入教與專屬信徒證 -->
+    <section id="join">
+        <div class="join-section">
+            <div class="section-header">
+                <h2 class="section-title">🌸 誠摯邀請您加入梅神教</h2>
+                <p class="section-desc">填寫資料立即領取你的專屬數位信徒證，一起創造屬於我們的傳奇！</p>
+            </div>
+            <div class="join-container">
+                <div class="join-form">
+                    <div class="form-group">
+                        <label for="believerName">你的尊稱 / 遊戲暱稱</label>
+                        <input type="text" id="believerName" placeholder="例如：梅花劍客" oninput="updateIdCard()">
+                    </div>
+                    <div class="form-group">
+                        <label for="believerRole">想擔任的志願職位</label>
+                        <select id="believerRole" onchange="updateIdCard()">
+                            <option value="見習小信徒">見習小信徒（快樂潛水與圍觀）</option>
+                            <option value="核心虔誠信徒">核心虔誠信徒（積極參與每週聚會）</option>
+                            <option value="歡樂宣傳使">歡樂宣傳使（負責邀請好友與發問候圖）</option>
+                            <option value="活動大祭司候補">活動大祭司候補（熱愛策劃遊戲聯誼）</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="believerWish">對梅神許下的快樂願望</label>
+                        <input type="text" id="believerWish" placeholder="例如：抽卡必出金、每天開心打遊戲！" oninput="updateIdCard()">
+                    </div>
+                    <button class="btn-primary" style="width: 100%; margin-top: 10px;" onclick="celebrateJoin()">🎉 宣誓入教並領取祝福</button>
+                </div>
+
+                <!-- 數位信徒證預覽 -->
+                <div>
+                    <div class="id-card-preview">
+                        <div class="id-card-header">
+                            <div class="id-card-title">🌸 梅神教・官方信徒證</div>
+                            <div class="id-card-no" id="cardNo">NO. 0021</div>
+                        </div>
+                        <div class="id-card-body">
+                            <p>信徒尊稱：<span id="cardName">有緣人</span></p>
+                            <p>教內職位：<span id="cardRole">見習小信徒</span></p>
+                            <p>快樂願望：<span id="cardWish">梅神庇佑，天天歡喜！</span></p>
+                            <p>入教宣言：<span>梅神不滅，信仰長存！</span></p>
+                        </div>
+                        <div class="id-card-stamp">梅神神殿<br>認證印章</div>
+                    </div>
+                    <p id="joinFeedback" style="text-align: center; margin-top: 16px; color: var(--gold-bright); font-weight: 700; min-height: 24px;"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+        <p style="font-size: 1.2rem; font-weight: 900; color: #fff;">🌸 梅神教總壇 🌸</p>
+        <p>梅神庇佑，眾生歡喜；梅神不滅，信仰長存！</p>
+        <p class="disclaimer">※ 本網站為好友社群與遊戲同好交流之娛樂性質創作，純屬歡樂互動，非真實宗教組織。</p>
+    </footer>
+
+    <script>
+        // 1. 梅花花瓣飄落特效
+        const canvas = document.getElementById('petal-canvas');
+        const ctx = canvas.getContext('2d');
+        let petals = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Petal {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * -canvas.height;
+                this.size = Math.random() * 7 + 5;
+                this.speedY = Math.random() * 1.2 + 0.6;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.angle = Math.random() * 360;
+                this.spin = Math.random() * 2 - 1;
+                this.opacity = Math.random() * 0.5 + 0.3;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.y * 0.01) * 0.5;
+                this.angle += this.spin;
+                if (this.y > canvas.height) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle * Math.PI / 180);
+                ctx.fillStyle = `rgba(255, 143, 177, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size, this.size * 0.6, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 35; i++) petals.push(new Petal());
+
+        function animatePetals() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            petals.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animatePetals);
+        }
+        animatePetals();
+
+        // 2. 梅神靈籤功能 (總計 56 支籤：特大吉1 + 大大吉10 + 大吉20 + 吉20 + 凶5)
+        const fortunes = [
+            // 【特大吉】 1 個 (1/56 ≈ 1.78% 超稀有神籤)
+            { tier: "special", rank: "👑 梅神特大吉・神蹟降臨萬中選一", text: "【SSR傳說神籤】梅神本尊親自現身賜福！今日你就是全服最耀眼的奇蹟，無論抽卡、打寶、許願通通心想事成，快截圖去群組炫耀讓大家吸歐氣！" },
+
+            // 【大大吉】 10 個
+            { tier: "super", rank: "🌟 梅神大大吉・天選歐皇", text: "今日梅神親自眷顧！打王必掉寶、抽卡必出金，快去與教友分享你的好運吧！" },
+            { tier: "super", rank: "🌟 梅神大大吉・紫氣東來", text: "歐氣爆棚到溢出螢幕！今天不管做什麼決定都順風順水，連走路都會撿到好心情！" },
+            { tier: "super", rank: "🌟 梅神大大吉・福星高照", text: "梅神把今天的幸運值全點在你身上了！適合挑戰高難度副本或開啟新計畫！" },
+            { tier: "super", rank: "🌟 梅神大大吉・萬事亨通", text: "財運、遊戲運、人緣運三線齊發！記得在群組發句「梅神庇佑」，好運還能再翻倍！" },
+            { tier: "super", rank: "🌟 梅神大大吉・心想事成", text: "你許下的願望梅神都聽見了！今天會有令人驚喜的好消息主動找上門！" },
+            { tier: "super", rank: "🌟 梅神大大吉・無敵順遂", text: "阻礙全消、神隊友齊聚！今天組隊開黑勝率高達 99.9%，快揪教友一起衝！" },
+            { tier: "super", rank: "🌟 梅神大大吉・喜從天降", text: "意想不到的快樂正朝你飛奔而來，今天適合對自己好一點，吃頓大餐慶祝吧！" },
+            { tier: "super", rank: "🌟 梅神大大吉・神恩浩蕩", text: "獲得梅神雙倍祝福加持！不僅自己好運，還能把歐氣分給身邊一起玩的夥伴！" },
+            { tier: "super", rank: "🌟 梅神大大吉・光芒萬丈", text: "今日全場焦點就是你！無論在遊戲裡還是現實中，都能輕鬆展現超強魅力！" },
+            { tier: "super", rank: "🌟 梅神大大吉・滿載而歸", text: "今天出門或上線絕對不會空手而回，準備好背包空間迎接滿滿的戰利品吧！" },
+
+            // 【大吉】 20 個
+            { tier: "great", rank: "🌸 梅神大吉籤・眾生歡喜", text: "今天會有意想不到的開心事發生，適合找群組夥伴一起開黑同樂！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・貴人相助", text: "遇到難關別擔心，呼喚教主或大長老，群組裡處處都是你的神隊友！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・花開富貴", text: "梅花朵朵開，荷包與倉庫都漸漸滿起來，今天適合整理裝備與規劃目標！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・活力滿滿", text: "精神百倍的一天！工作效率超高，下班放學後能擁有超充實的遊戲時光！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・笑口常開", text: "今天會遇到讓你哈哈大笑的趣事，快樂能量感染整個梅神教群組！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・手氣極佳", text: "手感火燙！無論是操作技巧還是日常小抽獎，今天都有很棒的表現！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・和氣生財", text: "與人互動格外融洽，和教友聊聊天就能獲得超實用的情報或靈感！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・步步高升", text: "累積的努力今天看見成果，離你的目標又邁進了一大步！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・吉星拱照", text: "出門一路綠燈、買東西剛好遇到折扣，生活中的小確幸接連不斷！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・神清氣爽", text: "煩惱一掃而空！今天特別適合聽聽喜歡的音樂、享受悠閒愜意的節奏！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・好運連連", text: "一件好事接著另一件好事發生，保持愉悅的心情迎接今天吧！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・得心應手", text: "原本覺得麻煩的事情今天處理起來意外輕鬆，三兩下就順利搞定！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・福氣滿滿", text: "梅神賞賜你滿滿福氣，今天吃到的美食都會特別美味可口！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・團結力量", text: "多人合作運勢大增！快去群組喊一聲，馬上就能湊齊最棒的冒險小隊！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・靈感泉湧", text: "腦洞大開的一天！無論是想新梗圖還是規劃活動，點子多到用不完！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・逢凶化吉", text: "就算遇到一點小插曲也能完美化解，最後反而變成令人津津樂道的趣事！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・暖心時刻", text: "今天會感受到來自朋友或家人的溫暖關心，心裡暖洋洋的！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・收穫頗豐", text: "只要肯花點時間投入，今天在遊戲或生活上都能獲得實質的回饋！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・春風得意", text: "整個人散發著自信與從容，今天非常適合認識新朋友或邀請好友入教！" },
+            { tier: "great", rank: "🌸 梅神大吉籤・圓滿如意", text: "計畫趕得上變化，今天排定的行程都能按照你最希望的方式順利完成！" },
+
+            // 【吉】 20 個
+            { tier: "good", rank: "✨ 梅神吉籤・順風順水", text: "工作與遊戲皆得心應手，記得在群組發一張早安圖，福氣更加倍！" },
+            { tier: "good", rank: "✨ 梅神吉籤・平安喜樂", text: "平平淡淡就是福，今天沒有大風大浪，適合穩穩農怪、慢慢享受生活！" },
+            { tier: "good", rank: "✨ 梅神吉籤・小有收穫", text: "雖然沒有驚天動地的大獎，但累積起來的小獎勵也讓人覺得很滿足！" },
+            { tier: "good", rank: "✨ 梅神吉籤・悠然自得", text: "梅神指示：今天不用給自己太大壓力，照著自己的步調前進就很好！" },
+            { tier: "good", rank: "✨ 梅神吉籤・微風徐徐", text: "心情平靜安穩，適合泡杯好茶或咖啡，看看群組大家聊天的日常！" },
+            { tier: "good", rank: "✨ 梅神吉籤・穩紮穩打", text: "一步一腳印最踏實，今天適合把日常任務和每日簽到都乖乖完成！" },
+            { tier: "good", rank: "✨ 梅神吉籤・知足常樂", text: "留意身邊的小細節，會發現其實自己一直都被滿滿的幸福包圍著！" },
+            { tier: "good", rank: "✨ 梅神吉籤・自在隨心", text: "想玩就玩、想休息就休息，今天你的時間完全由你自由做主！" },
+            { tier: "good", rank: "✨ 梅神吉籤・日行一善", text: "幫群友解答一個小問題，或按個讚鼓勵大家，好運就會悄悄回到你身上！" },
+            { tier: "good", rank: "✨ 梅神吉籤・細水長流", text: "友情與好運都需要慢慢培養，今天適合跟老朋友敘敘舊、聊聊天！" },
+            { tier: "good", rank: "✨ 梅神吉籤・心平氣和", text: "保持平常心看待輸贏，你會發現遊戲變得比平常更加好玩有趣！" },
+            { tier: "good", rank: "✨ 梅神吉籤・小確幸日", text: "也許是一首好聽的歌、或是一頓合胃口的晚餐，今天就靠這些小確幸充電！" },
+            { tier: "good", rank: "✨ 梅神吉籤・蓄勢待發", text: "今天是能量儲備期，把精神養足，好運正在為你準備明天的驚喜！" },
+            { tier: "good", rank: "✨ 梅神吉籤・清新自在", text: "整理一下桌面或遊戲倉庫，清爽的環境會為你帶來更順暢的好心情！" },
+            { tier: "good", rank: "✨ 梅神吉籤・歡樂相伴", text: "就算只是在語音頻道掛機聽大家聊天，也能感受到梅神教滿滿的歡樂氣氛！" },
+            { tier: "good", rank: "✨ 梅神吉籤・循序漸進", text: "不急不躁，事情正朝著好的方向一點一點慢慢推進中！" },
+            { tier: "good", rank: "✨ 梅神吉籤・身心舒暢", text: "記得多喝水、伸伸懶腰，照顧好身體就是對梅神最好的敬意！" },
+            { tier: "good", rank: "✨ 梅神吉籤・和樂融融", text: "今天群組氣氛特別歡樂，隨時加入話題都能接上大家的笑點！" },
+            { tier: "good", rank: "✨ 梅神吉籤・靜待花開", text: "別著急，屬於你的好機會正在路上，耐心等待梅花綻放的那一刻！" },
+            { tier: "good", rank: "✨ 梅神吉籤・微笑祝福", text: "梅神送你一個溫暖的微笑，祝你今天從早到晚都順順利利！" },
+
+            // 【凶】 5 個 (趣味化解版)
+            { tier: "bad", rank: "🌧️ 梅神小凶籤・歐氣充電中", text: "今日系統偵測到歐氣暫時見底！建議先別衝裝或硬抽卡，快去群組喊「梅神救我」補血！" },
+            { tier: "bad", rank: "🌧️ 梅神小凶籤・小心手滑", text: "今天操作容易恍神或按錯鍵，重要道具記得上鎖，買東西前先深呼吸三秒鐘！" },
+            { tier: "bad", rank: "🌧️ 梅神小凶籤・宜躺平休息", text: "梅神溫馨提醒：今天適合當一條快樂的鹹魚，高難度挑戰留給明天，今晚早點睡！" },
+            { tier: "bad", rank: "🌧️ 梅神小凶籤・遇見小迷糊", text: "出門記得檢查鑰匙和手機，上線記得帶足補給品，多檢查一遍就能完美避開雷區！" },
+            { tier: "bad", rank: "🌧️ 梅神小凶籤・逆風練功日", text: "今天可能會有點小逆風，但別氣餒！把運氣留到週末大爆發，現在先跟教友取暖吧！" }
+        ];
+
+        let lastFortuneIdx = -1;
+
+        function drawFortune() {
+            const box = document.getElementById('fortuneResult');
+            box.style.borderColor = "var(--gold-main)";
+            box.style.background = "#fff";
+            box.innerHTML = `<div class="fortune-rank">🔮 梅神感應中...</div><div class="fortune-text">花瓣飛舞，神諭即將降臨...</div>`;
+            
+            setTimeout(() => {
+                let idx = Math.floor(Math.random() * fortunes.length);
+                if (fortunes.length > 1 && idx === lastFortuneIdx) {
+                    idx = (idx + 1) % fortunes.length;
+                }
+                lastFortuneIdx = idx;
+                const pick = fortunes[idx];
+
+                // 根據籤等給予不同視覺特效
+                let rankColor = "var(--plum-main)";
+                if (pick.tier === "special") {
+                    rankColor = "#d97706";
+                    box.style.borderColor = "#f59e0b";
+                    box.style.background = "linear-gradient(135deg, #fffbeb, #fef3c7)";
+                } else if (pick.tier === "super") {
+                    rankColor = "#c2185b";
+                    box.style.borderColor = "#ff4d88";
+                    box.style.background = "#fff5f8";
+                } else if (pick.tier === "bad") {
+                    rankColor = "#4b5563";
+                    box.style.borderColor = "#9ca3af";
+                    box.style.background = "#f9fafb";
+                }
+
+                box.innerHTML = `<div class="fortune-rank" style="color: ${rankColor};">${pick.rank}</div><div class="fortune-text">${pick.text}</div>`;
+            }, 450);
+        }
+
+        // 3. 問候圖產生器 (每種 10 句不重複隨機 + 配色微調)
+        const greetingPool = {
+            morning: [
+                "早安！梅神庇佑，今日歐氣滿滿！",
+                "早安教友！梅花盛開，好運自然來！",
+                "晨光微露，願梅神賜你一整天好心情！",
+                "早安！今日打王必掉寶，上班不塞車！",
+                "梅神早安祝福：精神百倍，萬事順心！",
+                "早安吉祥！有梅神罩著，今天穩贏的啦！",
+                "新的一天開始了，梅神陪你元氣滿滿！",
+                "早安！喝杯咖啡，接收梅神的滿格歐氣！",
+                "日出東方梅花香，祝你今日喜事成雙！",
+                "早安！保持微笑，你就是梅神最寵的信徒！"
+            ],
+            night: [
+                "晚安！願梅神伴你好夢，眾生歡喜！",
+                "夜深了，梅神為你蓋好被子，好夢連連！",
+                "晚安教友！放下煩惱，明天又是歐皇日！",
+                "星光點點梅花落，祝你一夜好眠到天明！",
+                "晚安！今日辛苦了，梅神給你一個大擁抱！",
+                "月亮出來了，願梅神守護你的甜美夢境！",
+                "晚安祝福：睡飽飽，明天繼續開心玩遊戲！",
+                "夜風輕拂，梅神庇佑你身心安頓、好夢相隨！",
+                "晚安！把壓力交給梅神，安心進入夢鄉吧！",
+                "一日圓滿結束，梅神祝你明早醒來充滿能量！"
+            ],
+            weekend: [
+                "週五愉快！梅神不滅，週末開玩！",
+                "週末到啦！梅神指示：盡情放鬆、快樂開黑！",
+                "假期愉快！願梅神賜你週末抽卡十連雙金！",
+                "週末狂歡日！快揪群組夥伴一起組隊同樂！",
+                "梅神週末祝福：吃好睡好，煩惱通通忘掉！",
+                "快樂星期六！梅花朵朵開，好運滾滾來！",
+                "週末充電日，梅神陪你享受最惬意的時光！",
+                "放假啦！有梅神庇佑，這週末絕對精彩萬分！",
+                "週末愉快！今天不談工作，只談快樂與遊戲！",
+                "梅神降臨週末派對，祝全體教友玩得盡興！"
+            ]
+        };
+
+        const cardThemes = [
+            ['#ff8fb1', '#c2185b', '#5e112d'],
+            ['#f48fb1', '#ad1457', '#4a0d26'],
+            ['#ff758f', '#c9184a', '#590d22'],
+            ['#e05780', '#9b1d4a', '#3d081b']
+        ];
+
+        let currentGreetingMsg = "";
+        let currentThemeIdx = 0;
+
+        function randomizeGreeting() {
+            const type = document.getElementById('greetingType').value;
+            const list = greetingPool[type];
+            let nextMsg = list[Math.floor(Math.random() * list.length)];
+            // 盡量避免連續抽到同一句
+            if (list.length > 1 && nextMsg === currentGreetingMsg) {
+                nextMsg = list[(list.indexOf(nextMsg) + 1) % list.length];
+            }
+            currentGreetingMsg = nextMsg;
+            currentThemeIdx = Math.floor(Math.random() * cardThemes.length);
+            drawGreetingCard();
+        }
+
+        function drawGreetingCard() {
+            const c = document.getElementById('greetingCanvas');
+            const gctx = c.getContext('2d');
+            if (!currentGreetingMsg) {
+                const type = document.getElementById('greetingType').value;
+                currentGreetingMsg = greetingPool[type][0];
+            }
+            const sender = document.getElementById('senderName').value.trim();
+            const theme = cardThemes[currentThemeIdx];
+
+            // 背景漸層
+            const grad = gctx.createLinearGradient(0, 0, 600, 400);
+            grad.addColorStop(0, theme[0]);
+            grad.addColorStop(0.5, theme[1]);
+            grad.addColorStop(1, theme[2]);
+            gctx.fillStyle = grad;
+            gctx.fillRect(0, 0, 600, 400);
+
+            // 金色外框
+            gctx.strokeStyle = '#ffd166';
+            gctx.lineWidth = 8;
+            gctx.strokeRect(16, 16, 568, 368);
+
+            // 裝飾圓形光暈
+            gctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+            gctx.beginPath();
+            gctx.arc(300, 200, 150, 0, Math.PI * 2);
+            gctx.fill();
+
+            // 標題
+            gctx.fillStyle = '#ffd166';
+            gctx.font = 'bold 34px "Noto Serif TC", serif';
+            gctx.textAlign = 'center';
+            gctx.fillText('✿ 梅神教每日祝福 ✿', 300, 85);
+
+            // 主問候語
+            gctx.fillStyle = '#ffffff';
+            gctx.font = 'bold 26px "Noto Sans TC", sans-serif';
+            gctx.fillText(currentGreetingMsg, 300, 195);
+
+            // 教義口號
+            gctx.fillStyle = '#ffeef4';
+            gctx.font = '20px "Noto Serif TC", serif';
+            gctx.fillText('梅神庇佑，眾生歡喜；梅神不滅，信仰長存！', 300, 265);
+
+            // 署名
+            if (sender) {
+                gctx.fillStyle = '#ffd166';
+                gctx.font = 'bold 20px "Noto Sans TC", sans-serif';
+                gctx.fillText(`—— ${sender} 敬賀`, 300, 335);
+            }
+        }
+
+        function downloadGreeting() {
+            const c = document.getElementById('greetingCanvas');
+            const link = document.createElement('a');
+            link.download = '梅神教問候圖.png';
+            link.href = c.toDataURL('image/png');
+            link.click();
+        }
+
+        // 4. 信徒證即時更新
+        function updateIdCard() {
+            const name = document.getElementById('believerName').value.trim() || '有緣人';
+            const role = document.getElementById('believerRole').value;
+            const wish = document.getElementById('believerWish').value.trim() || '梅神庇佑，天天歡喜！';
+
+            document.getElementById('cardName').textContent = name;
+            document.getElementById('cardRole').textContent = role;
+            document.getElementById('cardWish').textContent = wish;
+        }
+
+        function celebrateJoin() {
+            const name = document.getElementById('believerName').value.trim() || '有緣人';
+            const randomNo = String(Math.floor(Math.random() * 80) + 21).padStart(4, '0');
+            document.getElementById('cardNo').textContent = `NO. ${randomNo}`;
+            document.getElementById('joinFeedback').textContent = `🎊 歡迎「${name}」正式成為梅神教第 ${Number(randomNo)} 號成員！梅神庇佑，眾生歡喜！`;
+        }
+
+        // 初始化繪製一次問候圖
+        window.onload = randomizeGreeting;
+    </script>
+</body>
+</html>
