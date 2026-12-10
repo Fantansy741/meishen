@@ -77,6 +77,8 @@
             font-size: 1.5rem;
             font-weight: 900;
             letter-spacing: 2px;
+            flex: 0 0 auto;
+            white-space: nowrap;
         }
 
         .plum-icon {
@@ -84,12 +86,17 @@
             height: 32px;
             fill: var(--sakura-pink);
             filter: drop-shadow(0 0 5px rgba(255, 209, 102, 0.8));
+            flex: 0 0 auto;
         }
 
         .nav-links {
             display: flex;
             gap: 1.5rem;
             list-style: none;
+        }
+
+        .nav-links li {
+            flex: 0 0 auto;
         }
 
         .nav-links a {
@@ -100,6 +107,8 @@
             transition: color 0.3s;
             padding: 5px 10px;
             border-radius: 20px;
+            white-space: nowrap;
+            display: inline-block;
         }
 
         .nav-links a:hover {
@@ -284,7 +293,6 @@
             margin-top: 12px;
         }
 
-        
         /* 教主聖像專區 */
         .leader-showcase {
             background: linear-gradient(135deg, #fff5f8 0%, #ffe0ec 60%, #fff8e6 100%);
@@ -760,6 +768,99 @@
             border: 2px solid var(--gold-main);
         }
 
+        /* 梅神木魚功德壇 */
+        .muyu-panel {
+            margin-top: 32px;
+            background: linear-gradient(135deg, #fffdf9 0%, #fff0f5 100%);
+            border-radius: 24px;
+            padding: 32px 24px;
+            border: 2px solid var(--gold-main);
+            box-shadow: 0 10px 25px rgba(155, 29, 74, 0.1);
+            text-align: center;
+            position: relative;
+            z-index: 20;
+        }
+
+        .muyu-merit-total {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--plum-main);
+            margin-bottom: 14px;
+        }
+
+        .muyu-stage {
+            position: relative;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin: 8px auto 12px;
+            min-width: 180px;
+            min-height: 120px;
+        }
+
+        #muyu-btn {
+            position: relative;
+            z-index: 30;
+            width: 136px;
+            height: 112px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.08s ease;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #muyu-svg {
+            pointer-events: none;
+            filter: drop-shadow(0 6px 10px rgba(90, 25, 40, 0.25));
+        }
+
+        #merit-float-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 35;
+        }
+
+        @keyframes muyuHit {
+            0% { transform: scale(1) rotate(0deg); }
+            45% { transform: scale(0.9, 0.88) rotate(-5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes meritFloatUp {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, 0) scale(0.95);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -56px) scale(1.08);
+            }
+        }
+
+        .muyu-hit {
+            animation: muyuHit 0.16s ease-out;
+        }
+
+        .merit-pop {
+            position: absolute;
+            left: 50%;
+            top: 6px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: var(--plum-main);
+            text-shadow: 0 2px 6px rgba(255, 255, 255, 0.95);
+            white-space: nowrap;
+            pointer-events: none;
+            animation: meritFloatUp 0.75s ease-out forwards;
+        }
+
         /* 入教報名表單與信徒證產生器 */
         .join-section {
             background: linear-gradient(135deg, #5e112d, #9b1d4a);
@@ -903,6 +1004,36 @@
             font-size: 0.82rem;
             color: #a67c8b;
             margin-top: 14px;
+        }
+
+        /* 手機版導覽列修正 */
+        @media (max-width: 768px) {
+            nav {
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+                justify-content: flex-start !important;
+                gap: 12px !important;
+                padding: 10px 14px !important;
+            }
+            .nav-brand {
+                font-size: 1.15rem !important;
+                gap: 6px !important;
+            }
+            .plum-icon {
+                width: 24px !important;
+                height: 24px !important;
+            }
+            .nav-links {
+                flex-wrap: nowrap !important;
+                gap: 8px !important;
+            }
+            .nav-links a {
+                white-space: nowrap !important;
+                writing-mode: horizontal-tb !important;
+                font-size: 13px !important;
+                padding: 4px 8px !important;
+            }
         }
     </style>
 </head>
@@ -1192,11 +1323,11 @@
         </div>
     </section>
 
-    <!-- 趣味互動區：靈籤 & 問候圖產生器 -->
+    <!-- 趣味互動區：靈籤 & 問候圖產生器 & 敲木魚功德壇 -->
     <section id="interactive">
         <div class="section-header">
             <h2 class="section-title">🔮 梅神殿趣味互動區</h2>
-            <p class="section-desc">每日一籤測今日手氣，還能一鍵製作專屬長輩/教友問候圖！</p>
+            <p class="section-desc">每日一籤測今日手氣、敲木魚累積梅神功德，還能一鍵製作專屬問候圖！</p>
         </div>
         <div class="interactive-grid">
             <!-- 梅神靈籤 -->
@@ -1227,6 +1358,26 @@
                     <button class="btn-secondary" style="flex: 1; padding: 12px 16px; font-size: 1rem;" onclick="downloadGreeting()">⬇️ 下載圖片</button>
                 </div>
             </div>
+        </div>
+
+        <!-- 梅神木魚功德壇 -->
+        <div id="muyu-section" class="muyu-panel">
+            <h3 class="panel-title" style="margin-bottom: 10px;">🪵 梅神木魚功德壇</h3>
+            <div id="merit-total" class="muyu-merit-total">梅神功德：0</div>
+
+            <div class="muyu-stage">
+                <button id="muyu-btn" type="button" aria-label="敲擊木魚">
+                    <svg id="muyu-svg" viewBox="0 0 140 110" width="136" height="112">
+                        <path d="M22 62 C22 28, 118 28, 118 62 C118 84, 96 92, 74 90 C54 88, 44 95, 28 86 C22 82, 22 72, 22 62 Z" fill="#8c3b2b" stroke="#592218" stroke-width="3"/>
+                        <path d="M36 46 C54 37, 86 37, 102 47" fill="none" stroke="#c77d63" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+                        <path d="M25 68 C48 64, 72 68, 92 78" fill="none" stroke="#4a1a11" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="82" cy="56" r="6" fill="#3a130c"/>
+                    </svg>
+                </button>
+                <div id="merit-float-layer"></div>
+            </div>
+
+            <div id="muyu-title" style="font-size: 0.95rem; color: var(--text-muted); margin-top: 6px;">點擊木魚敲出一聲，累積梅神庇佑</div>
         </div>
     </section>
 
@@ -1426,7 +1577,6 @@
                 lastFortuneIdx = idx;
                 const pick = fortunes[idx];
 
-                // 根據籤等給予不同視覺特效
                 let rankColor = "var(--plum-main)";
                 if (pick.tier === "special") {
                     rankColor = "#d97706";
@@ -1446,7 +1596,7 @@
             }, 450);
         }
 
-        // 3. 問候圖產生器 (每種 10 句不重複隨機 + 配色微調)
+        // 3. 問候圖產生器
         const greetingPool = {
             morning: [
                 "早安！梅神庇佑，今日歐氣滿滿！",
@@ -1500,7 +1650,6 @@
             const type = document.getElementById('greetingType').value;
             const list = greetingPool[type];
             let nextMsg = list[Math.floor(Math.random() * list.length)];
-            // 盡量避免連續抽到同一句
             if (list.length > 1 && nextMsg === currentGreetingMsg) {
                 nextMsg = list[(list.indexOf(nextMsg) + 1) % list.length];
             }
@@ -1519,7 +1668,6 @@
             const sender = document.getElementById('senderName').value.trim();
             const theme = cardThemes[currentThemeIdx];
 
-            // 背景漸層
             const grad = gctx.createLinearGradient(0, 0, 600, 400);
             grad.addColorStop(0, theme[0]);
             grad.addColorStop(0.5, theme[1]);
@@ -1527,34 +1675,28 @@
             gctx.fillStyle = grad;
             gctx.fillRect(0, 0, 600, 400);
 
-            // 金色外框
             gctx.strokeStyle = '#ffd166';
             gctx.lineWidth = 8;
             gctx.strokeRect(16, 16, 568, 368);
 
-            // 裝飾圓形光暈
             gctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
             gctx.beginPath();
             gctx.arc(300, 200, 150, 0, Math.PI * 2);
             gctx.fill();
 
-            // 標題
             gctx.fillStyle = '#ffd166';
             gctx.font = 'bold 34px "Noto Serif TC", serif';
             gctx.textAlign = 'center';
             gctx.fillText('✿ 梅神教每日祝福 ✿', 300, 85);
 
-            // 主問候語
             gctx.fillStyle = '#ffffff';
             gctx.font = 'bold 26px "Noto Sans TC", sans-serif';
             gctx.fillText(currentGreetingMsg, 300, 195);
 
-            // 教義口號
             gctx.fillStyle = '#ffeef4';
             gctx.font = '20px "Noto Serif TC", serif';
             gctx.fillText('梅神庇佑，眾生歡喜；梅神不滅，信仰長存！', 300, 265);
 
-            // 署名
             if (sender) {
                 gctx.fillStyle = '#ffd166';
                 gctx.font = 'bold 20px "Noto Sans TC", sans-serif';
@@ -1587,6 +1729,100 @@
             document.getElementById('cardNo').textContent = `NO. ${randomNo}`;
             document.getElementById('joinFeedback').textContent = `🎊 歡迎「${name}」正式成為梅神教第 ${Number(randomNo)} 號成員！梅神庇佑，眾生歡喜！`;
         }
+
+        // 5. 梅神木魚功德壇互動
+        (function () {
+            const btn = document.getElementById('muyu-btn');
+            const totalEl = document.getElementById('merit-total');
+            const floatLayer = document.getElementById('merit-float-layer');
+            const titleEl = document.getElementById('muyu-title');
+            if (!btn || !totalEl || !floatLayer || !titleEl) return;
+
+            let merit = Number(localStorage.getItem('meishenMerit') || 0);
+            if (!Number.isFinite(merit)) merit = 0;
+            let audioCtx = null;
+
+            function updateDisplay() {
+                totalEl.textContent = `梅神功德：${merit}`;
+                if (merit >= 108) {
+                    titleEl.textContent = '功德圓滿百八叩，梅神全程保佑！';
+                } else if (merit >= 30) {
+                    titleEl.textContent = '心誠則靈，梅神已記下你的虔誠。';
+                } else {
+                    titleEl.textContent = '點擊木魚敲出一聲，累積梅神庇佑';
+                }
+            }
+
+            function playMuyuSound() {
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+                    if (!audioCtx) {
+                        audioCtx = new AudioContextClass();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+
+                    const now = audioCtx.currentTime;
+
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(245, now + 0.09);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(0.45, now + 0.008);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+
+                    const knockOsc = audioCtx.createOscillator();
+                    const knockGain = audioCtx.createGain();
+                    knockOsc.type = 'sine';
+                    knockOsc.frequency.setValueAtTime(980, now);
+                    knockOsc.frequency.exponentialRampToValueAtTime(360, now + 0.035);
+
+                    knockGain.gain.setValueAtTime(0.22, now);
+                    knockGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+
+                    knockOsc.connect(knockGain);
+                    knockGain.connect(audioCtx.destination);
+                    knockOsc.start(now);
+                    knockOsc.stop(now + 0.045);
+                } catch (e) {}
+            }
+
+            function spawnFloatText() {
+                const el = document.createElement('div');
+                el.className = 'merit-pop';
+                el.textContent = '+1 梅神功德';
+                const offsetX = (Math.random() - 0.5) * 36;
+                el.style.marginLeft = `${offsetX}px`;
+                floatLayer.appendChild(el);
+                setTimeout(() => el.remove(), 800);
+            }
+
+            updateDisplay();
+
+            btn.addEventListener('click', function () {
+                merit += 1;
+                try {
+                    localStorage.setItem('meishenMerit', String(merit));
+                } catch (e) {}
+                updateDisplay();
+                spawnFloatText();
+                playMuyuSound();
+
+                btn.classList.remove('muyu-hit');
+                void btn.offsetWidth;
+                btn.classList.add('muyu-hit');
+            });
+        })();
 
         // 初始化繪製一次問候圖
         window.onload = randomizeGreeting;
