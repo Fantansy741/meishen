@@ -921,170 +921,6 @@
   }
 }
     </style>
-</head>
-<!-- 木魚功德壇（敲 10 下隨機領取 1 張圖） -->
-<section id="muyu-section" style="width:min(94vw,460px);margin:40px auto;padding:24px 20px;border-radius:20px;background:rgba(255,250,245,0.96);box-shadow:0 8px 24px rgba(0,0,0,0.12);color:#2b161d;position:relative;z-index:20;text-align:center;">
-  <div style="font-size:20px;font-weight:800;letter-spacing:1px;margin-bottom:8px;">梅神木魚功德壇</div>
-  <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
-    <span id="merit-total" style="font-size:15px;font-weight:800;color:#9b1d3f;background:#ffe8f0;padding:4px 12px;border-radius:999px;">總功德：0</span>
-    <span id="pity-count" style="font-size:15px;font-weight:800;color:#9b1d3f;background:#ffe8f0;padding:4px 12px;border-radius:999px;">本輪進度：0 / 10</span>
-  </div>
-
-  <div style="width:min(320px,100%);height:10px;background:#f2d5df;border-radius:999px;overflow:hidden;margin:8px auto;">
-    <div id="muyu-progress-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#d83b72,#d49b27);transition:width 0.2s ease;"></div>
-  </div>
-
-  <div style="position:relative;display:inline-flex;justify-content:center;align-items:center;margin:8px auto 10px;">
-    <button id="muyu-btn" type="button" aria-label="敲擊木魚" style="width:128px;height:104px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;transition:transform 0.08s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent;">
-      <svg id="muyu-svg" viewBox="0 0 140 110" width="128" height="104" style="filter:drop-shadow(0 6px 10px rgba(90,25,40,0.25));">
-        <path d="M22 62 C22 28, 118 28, 118 62 C118 84, 96 92, 74 90 C54 88, 44 95, 28 86 C22 82, 22 72, 22 62 Z" fill="#8c3b2b" stroke="#592218" stroke-width="3"/>
-        <path d="M36 46 C54 37, 86 37, 102 47" fill="none" stroke="#c77d63" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
-        <path d="M25 68 C48 64, 72 68, 92 78" fill="none" stroke="#4a1a11" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="82" cy="56" r="6" fill="#3a130c"/>
-      </svg>
-    </button>
-    <div id="merit-float-layer" style="position:absolute;inset:0;pointer-events:none;"></div>
-  </div>
-
-  <div id="muyu-hint" style="font-size:13px;color:#6b4c55;">再敲 10 下即可隨機領取 1 張圖</div>
-
-  <!-- 隨機領取圖片顯示區 -->
-  <div id="muyu-reward-box" style="margin-top:18px;padding:16px;border-radius:16px;background:#fff;border:2px dashed #d49b27;text-align:center;">
-    <div style="font-size:14px;color:#6b4c55;">敲滿 10 下木魚，隨機抽到的圖片會顯示在這裡</div>
-  </div>
-</section>
-
-<style>
-  @keyframes muyuHit {
-    0% { transform: scale(1) rotate(0deg); }
-    45% { transform: scale(0.9, 0.88) rotate(-5deg); }
-    100% { transform: scale(1) rotate(0deg); }
-  }
-  @keyframes meritFloatUp {
-    0% { opacity: 1; transform: translate(-50%, 0) scale(0.95); }
-    100% { opacity: 0; transform: translate(-50%, -54px) scale(1.08); }
-  }
-  .muyu-hit { animation: muyuHit 0.16s ease-out; }
-  .merit-pop {
-    position: absolute;
-    left: 50%;
-    top: 8px;
-    font-size: 16px;
-    font-weight: 800;
-    color: #b5173b;
-    text-shadow: 0 2px 6px rgba(255, 255, 255, 0.9);
-    white-space: nowrap;
-    pointer-events: none;
-    animation: meritFloatUp 0.75s ease-out forwards;
-  }
-</style>
-
-<script>
-  (() => {
-    const IMAGES = [
-      "1797318634392_0.jpg",
-      "1797318650072_0.jpg",
-      "1797318664824_0.jpg",
-      "1797318676704_0.jpg",
-      "1797318688937_0.jpg",
-      "1797318709515_0.jpg",
-      "1797318736580_0.jpg",
-      "1797318748195_0.jpg",
-      "1797318760311_0.jpg",
-      "1797318772809_0.jpg",
-      "1797318793373_0.jpg",
-      "1797318807021_0.jpg",
-      "1797318818253_0.jpg",
-      "1797318832867_0.jpg",
-      "1797318846952_0.jpg",
-      "1797318859098_0.jpg",
-      "1797318869497_0.jpg",
-      "1797318879495_0.jpg",
-      "1797318890227_0.jpg",
-      "1797318899960_0.jpg"
-    ];
-    const STEP = 10;
-
-    let merit = 0;
-    let currentIdx = null;
-
-    let audioCtx = null;
-    function playKnock() {
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(540, now);
-        osc.frequency.exponentialRampToValueAtTime(310, now + 0.09);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.25, now + 0.008);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.15);
-      } catch (_) {}
-    }
-
-    function floatText(txt) {
-      const layer = document.getElementById("merit-float-layer");
-      const el = document.createElement("div");
-      el.className = "merit-pop";
-      el.textContent = txt;
-      layer.appendChild(el);
-      setTimeout(() => el.remove(), 760);
-    }
-
-    function pickRandomIndex() {
-      if (IMAGES.length <= 1) return 0;
-      let idx = Math.floor(Math.random() * IMAGES.length);
-      if (idx === currentIdx) {
-        idx = (idx + 1) % IMAGES.length;
-      }
-      return idx;
-    }
-
-    function render() {
-      const rem = merit % STEP;
-      const left = rem === 0 ? STEP : STEP - rem;
-      document.getElementById("merit-total").textContent = `總功德：${merit}`;
-      document.getElementById("pity-count").textContent = `本輪進度：${rem} / ${STEP}`;
-      document.getElementById("muyu-progress-bar").style.width = `${(rem / STEP) * 100}%`;
-      document.getElementById("muyu-hint").textContent = `再敲 ${left} 下即可隨機領取 1 張圖`;
-
-      const rewardBox = document.getElementById("muyu-reward-box");
-      if (currentIdx !== null) {
-        const file = IMAGES[currentIdx];
-        rewardBox.innerHTML = `
-          <div style="font-weight:800;color:#9b1d3f;margin-bottom:8px;">🎉 隨機領取第 ${currentIdx + 1} 張（${file}）</div>
-          <img src="./${file}" alt="${file}" style="max-width:240px;max-height:240px;border-radius:12px;border:2px solid #d49b27;">
-        `;
-      }
-    }
-
-    document.getElementById("muyu-btn").addEventListener("click", () => {
-      merit += 1;
-      playKnock();
-      floatText("功德 +1");
-
-      const svg = document.getElementById("muyu-svg");
-      svg.classList.remove("muyu-hit");
-      void svg.offsetWidth;
-      svg.classList.add("muyu-hit");
-
-      if (merit % STEP === 0) {
-        currentIdx = pickRandomIndex();
-        floatText(`抽中第 ${currentIdx + 1} 張！`);
-      }
-      render();
-    });
-
-    render();
-  })();
-</script>
 
 <body>
 
@@ -1373,6 +1209,171 @@
     </section>
 
     <!-- 趣味互動區：靈籤 & 問候圖產生器 -->
+     </head>
+<!-- 木魚功德壇（敲 10 下隨機領取 1 張圖） -->
+<section id="muyu-section" style="width:min(94vw,460px);margin:40px auto;padding:24px 20px;border-radius:20px;background:rgba(255,250,245,0.96);box-shadow:0 8px 24px rgba(0,0,0,0.12);color:#2b161d;position:relative;z-index:20;text-align:center;">
+  <div style="font-size:20px;font-weight:800;letter-spacing:1px;margin-bottom:8px;">梅神木魚功德壇</div>
+  <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+    <span id="merit-total" style="font-size:15px;font-weight:800;color:#9b1d3f;background:#ffe8f0;padding:4px 12px;border-radius:999px;">總功德：0</span>
+    <span id="pity-count" style="font-size:15px;font-weight:800;color:#9b1d3f;background:#ffe8f0;padding:4px 12px;border-radius:999px;">本輪進度：0 / 10</span>
+  </div>
+
+  <div style="width:min(320px,100%);height:10px;background:#f2d5df;border-radius:999px;overflow:hidden;margin:8px auto;">
+    <div id="muyu-progress-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#d83b72,#d49b27);transition:width 0.2s ease;"></div>
+  </div>
+
+  <div style="position:relative;display:inline-flex;justify-content:center;align-items:center;margin:8px auto 10px;">
+    <button id="muyu-btn" type="button" aria-label="敲擊木魚" style="width:128px;height:104px;border:none;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;transition:transform 0.08s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent;">
+      <svg id="muyu-svg" viewBox="0 0 140 110" width="128" height="104" style="filter:drop-shadow(0 6px 10px rgba(90,25,40,0.25));">
+        <path d="M22 62 C22 28, 118 28, 118 62 C118 84, 96 92, 74 90 C54 88, 44 95, 28 86 C22 82, 22 72, 22 62 Z" fill="#8c3b2b" stroke="#592218" stroke-width="3"/>
+        <path d="M36 46 C54 37, 86 37, 102 47" fill="none" stroke="#c77d63" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+        <path d="M25 68 C48 64, 72 68, 92 78" fill="none" stroke="#4a1a11" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="82" cy="56" r="6" fill="#3a130c"/>
+      </svg>
+    </button>
+    <div id="merit-float-layer" style="position:absolute;inset:0;pointer-events:none;"></div>
+  </div>
+
+  <div id="muyu-hint" style="font-size:13px;color:#6b4c55;">再敲 10 下即可隨機領取 1 張圖</div>
+
+  <!-- 隨機領取圖片顯示區 -->
+  <div id="muyu-reward-box" style="margin-top:18px;padding:16px;border-radius:16px;background:#fff;border:2px dashed #d49b27;text-align:center;">
+    <div style="font-size:14px;color:#6b4c55;">敲滿 10 下木魚，隨機抽到的圖片會顯示在這裡</div>
+  </div>
+</section>
+
+<style>
+  @keyframes muyuHit {
+    0% { transform: scale(1) rotate(0deg); }
+    45% { transform: scale(0.9, 0.88) rotate(-5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  @keyframes meritFloatUp {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.95); }
+    100% { opacity: 0; transform: translate(-50%, -54px) scale(1.08); }
+  }
+  .muyu-hit { animation: muyuHit 0.16s ease-out; }
+  .merit-pop {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #b5173b;
+    text-shadow: 0 2px 6px rgba(255, 255, 255, 0.9);
+    white-space: nowrap;
+    pointer-events: none;
+    animation: meritFloatUp 0.75s ease-out forwards;
+  }
+</style>
+
+<script>
+  (() => {
+    const IMAGES = [
+      "1797318634392_0.jpg",
+      "1797318650072_0.jpg",
+      "1797318664824_0.jpg",
+      "1797318676704_0.jpg",
+      "1797318688937_0.jpg",
+      "1797318709515_0.jpg",
+      "1797318736580_0.jpg",
+      "1797318748195_0.jpg",
+      "1797318760311_0.jpg",
+      "1797318772809_0.jpg",
+      "1797318793373_0.jpg",
+      "1797318807021_0.jpg",
+      "1797318818253_0.jpg",
+      "1797318832867_0.jpg",
+      "1797318846952_0.jpg",
+      "1797318859098_0.jpg",
+      "1797318869497_0.jpg",
+      "1797318879495_0.jpg",
+      "1797318890227_0.jpg",
+      "1797318899960_0.jpg"
+    ];
+    const STEP = 10;
+
+    let merit = 0;
+    let currentIdx = null;
+
+    let audioCtx = null;
+    function playKnock() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(540, now);
+        osc.frequency.exponentialRampToValueAtTime(310, now + 0.09);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.25, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      } catch (_) {}
+    }
+
+    function floatText(txt) {
+      const layer = document.getElementById("merit-float-layer");
+      const el = document.createElement("div");
+      el.className = "merit-pop";
+      el.textContent = txt;
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 760);
+    }
+
+    function pickRandomIndex() {
+      if (IMAGES.length <= 1) return 0;
+      let idx = Math.floor(Math.random() * IMAGES.length);
+      if (idx === currentIdx) {
+        idx = (idx + 1) % IMAGES.length;
+      }
+      return idx;
+    }
+
+    function render() {
+      const rem = merit % STEP;
+      const left = rem === 0 ? STEP : STEP - rem;
+      document.getElementById("merit-total").textContent = `總功德：${merit}`;
+      document.getElementById("pity-count").textContent = `本輪進度：${rem} / ${STEP}`;
+      document.getElementById("muyu-progress-bar").style.width = `${(rem / STEP) * 100}%`;
+      document.getElementById("muyu-hint").textContent = `再敲 ${left} 下即可隨機領取 1 張圖`;
+
+      const rewardBox = document.getElementById("muyu-reward-box");
+      if (currentIdx !== null) {
+        const file = IMAGES[currentIdx];
+        rewardBox.innerHTML = `
+          <div style="font-weight:800;color:#9b1d3f;margin-bottom:8px;">🎉 隨機領取第 ${currentIdx + 1} 張（${file}）</div>
+          <img src="./${file}" alt="${file}" style="max-width:240px;max-height:240px;border-radius:12px;border:2px solid #d49b27;">
+        `;
+      }
+    }
+
+    document.getElementById("muyu-btn").addEventListener("click", () => {
+      merit += 1;
+      playKnock();
+      floatText("功德 +1");
+
+      const svg = document.getElementById("muyu-svg");
+      svg.classList.remove("muyu-hit");
+      void svg.offsetWidth;
+      svg.classList.add("muyu-hit");
+
+      if (merit % STEP === 0) {
+        currentIdx = pickRandomIndex();
+        floatText(`抽中第 ${currentIdx + 1} 張！`);
+      }
+      render();
+    });
+
+    render();
+  })();
+</script>
+
     <section id="interactive">
         <div class="section-header">
             <h2 class="section-title">🔮 梅神殿趣味互動區</h2>
